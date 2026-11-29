@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-11-29 00:35:28 (PST)
+Last modified: 2026-11-29 00:56:07 (PST)
 
 ## 0.1 Why test a palette
 
