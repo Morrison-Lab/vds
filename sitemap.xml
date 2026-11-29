@@ -2,26 +2,34 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://morrison-lab.github.io/vds/index.html</loc>
-    <lastmod>2026-11-29T08:49:48.444Z</lastmod>
+    <lastmod>2026-11-29T09:09:54.316Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/vds/index-slides.html</loc>
-    <lastmod>2026-11-29T08:49:48.444Z</lastmod>
-  </url>
-  <url>
-    <loc>https://morrison-lab.github.io/vds/chapters/binary-outcomes.html</loc>
-    <lastmod>2026-11-29T08:49:48.444Z</lastmod>
-  </url>
-  <url>
-    <loc>https://morrison-lab.github.io/vds/chapters/binary-outcomes-slides.html</loc>
-    <lastmod>2026-11-29T08:49:48.444Z</lastmod>
-  </url>
-  <url>
-    <loc>https://morrison-lab.github.io/vds/chapters/colors-slides.html</loc>
-    <lastmod>2026-11-29T08:49:48.444Z</lastmod>
+    <lastmod>2026-11-29T09:09:54.316Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/vds/chapters/colors.html</loc>
-    <lastmod>2026-11-29T08:49:48.444Z</lastmod>
+    <lastmod>2026-11-29T09:09:54.316Z</lastmod>
+  </url>
+  <url>
+    <loc>https://morrison-lab.github.io/vds/chapters/colors-slides.html</loc>
+    <lastmod>2026-11-29T09:09:54.316Z</lastmod>
+  </url>
+  <url>
+    <loc>https://morrison-lab.github.io/vds/chapters/binary-outcomes-slides.html</loc>
+    <lastmod>2026-11-29T09:09:54.316Z</lastmod>
+  </url>
+  <url>
+    <loc>https://morrison-lab.github.io/vds/chapters/binary-outcomes.html</loc>
+    <lastmod>2026-11-29T09:09:54.316Z</lastmod>
+  </url>
+  <url>
+    <loc>https://morrison-lab.github.io/vds/chapters/interactive-figures-slides.html</loc>
+    <lastmod>2026-11-29T09:09:54.316Z</lastmod>
+  </url>
+  <url>
+    <loc>https://morrison-lab.github.io/vds/chapters/interactive-figures.html</loc>
+    <lastmod>2026-11-29T09:09:54.316Z</lastmod>
   </url>
 </urlset>
