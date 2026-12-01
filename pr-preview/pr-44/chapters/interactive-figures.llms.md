@@ -1,0 +1,106 @@
+# Interactive Figures
+
+Code
+
+- [Show All Code](javascript:void(0))
+
+- [Hide All Code](javascript:void(0))
+
+- 
+
+  ------------------------------------------------------------------------
+
+- [View Source](javascript:void(0))
+
+Published
+
+Last modified: 2026-12-01 14:59:55 (PST)
+
+## 1 Keep the axes fixed under a slider
+
+A figure with sliders redraws its curve or surface each time the reader moves one. Keep the ranges of its axes fixed by default, so that moving a slider moves the curve or surface relative to the axes. A figure whose axes rescale to fit each redraw can look almost the same at every setting: the curve moves, and the axes move with it.
+
+> **NOTE:**
+>
+> **Example 1 (A line with fixed and rescaling axes)** The slider sets the slope of a line through the origin, drawn for inputs from 0 to 1. The left panel fixes its vertical axis at `[-5, 5]`, and the right panel lets Observable Plot choose the vertical axis from the line.
+>
+> Show JavaScript code
+>
+> ``` js
+> viewof fxSlope = Inputs.range([-5, 5], {value: 1, step: 0.1, label: "slope m"})
+> ```
+>
+> Show JavaScript code
+>
+> ``` js
+> fxLine = [{x: 0, y: 0}, {x: 1, y: fxSlope}]
+> fxPanel = (title, y) => html`<div><b>${title}</b>${Plot.plot({
+>   width: 300, height: 240, grid: true,
+>   x: {domain: [0, 1], label: "x"}, y: {...y, label: "y"},
+>   marks: [Plot.line(fxLine, {x: "x", y: "y", stroke: "#0072B2", strokeWidth: 3})]
+> })}</div>`
+> html`<div style="display:flex;flex-wrap:wrap;gap:2em">
+>   ${fxPanel("Fixed axes", {domain: [-5, 5]})}
+>   ${fxPanel("Rescaling axes", {})}</div>`
+> ```
+>
+> As the slope changes, the line on the left tilts. For any slope but 0, the line on the right runs corner to corner across the panel, and only the tick labels change.
+
+## 2 Choose the fixed ranges
+
+Choose ranges that show the figure’s starting setting clearly, with room for the curve or surface to move. Ranges that cover every slider setting can flatten the starting view, when a few extreme settings reach far beyond it. Then let the plot cut off the extreme settings at the edge of the axes, and say so in a comment in the code.
+
+Fix every axis whose range the sliders can change, and fix the color scale of a surface colored by height, so that one color marks the same height at every setting. In plotly, set `range` and `autorange: false` on each axis, and `cmin` and `cmax` on the surface. In Observable Plot, set the `domain` of each scale.
+
+A figure can offer a control that rescales the axes, but the fixed ranges are the default.
+
+## 3 Put the controls between the rows
+
+When the panels of an interactive figure fill more than one row, put its sliders and other controls between the rows, not above the first row or below the last. A figure with several rows can be taller than the reader’s screen. With the controls above the figure, a reader who has scrolled down to the last row must scroll back up for each change, and loses sight of the row they were watching. With the controls in the middle, the reader can reach them from either row and watch that row change. With three or more rows, put the controls between the two rows nearest the middle of the figure. A figure with one row keeps its controls above it.
+
+In Observable JavaScript, put the cell that makes the controls between the cells that draw the rows. Cells run in the order in which their values are needed, not in page order, so a row drawn above the controls can still read their values.
+
+> **NOTE:**
+>
+> **Example 2 (A slider between a line and its error curve)** The slider sets the slope $m$ of a line through the origin, which the reader fits by eye to three points. The top row draws the line and the points. The bottom row draws the sum of squared errors of the line against $m$, with a dot at the slider’s slope. The slider sits between the two rows.
+>
+> Show JavaScript code
+>
+> ``` js
+> crPoints = [{x: 0.2, y: 0.5}, {x: 0.5, y: 1.1}, {x: 0.9, y: 1.6}]
+> crLine = [{x: 0, y: 0}, {x: 1, y: crSlope}]
+> Plot.plot({
+>   width: 400, height: 220, grid: true,
+>   x: {domain: [0, 1], label: "x"}, y: {domain: [0, 3], label: "y"},
+>   marks: [
+>     Plot.line(crLine, {x: "x", y: "y", stroke: "#0072B2", strokeWidth: 3}),
+>     Plot.dot(crPoints, {x: "x", y: "y", fill: "#D55E00", r: 5})
+>   ]
+> })
+> ```
+>
+> Show JavaScript code
+>
+> ``` js
+> viewof crSlope = Inputs.range([0, 3], {value: 1, step: 0.05, label: "slope m"})
+> ```
+>
+> Show JavaScript code
+>
+> ``` js
+> crSse = (m) => d3.sum(crPoints, (p) => (p.y - m * p.x) ** 2)
+> crCurve = d3.range(0, 3.001, 0.05).map((m) => ({m, sse: crSse(m)}))
+> Plot.plot({
+>   width: 400, height: 220, grid: true,
+>   x: {domain: [0, 3], label: "slope m"},
+>   y: {domain: [0, d3.max(crCurve, (d) => d.sse)], label: "sum of squared errors"},
+>   marks: [
+>     Plot.line(crCurve, {x: "m", y: "sse", stroke: "#0072B2", strokeWidth: 2}),
+>     Plot.dot([{m: crSlope, sse: crSse(crSlope)}], {x: "m", y: "sse", fill: "#D55E00", r: 6})
+>   ]
+> })
+> ```
+>
+> As the slope changes, the line turns in the top row and the dot slides along the error curve in the bottom row.
+
+Back to top
