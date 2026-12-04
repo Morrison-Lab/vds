@@ -313,7 +313,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-11-29 01:09:54 (PST)</p>
+  <p class="date">Last modified: 2026-12-04 00:24:01 (PST)</p>
 </section>
 <section id="keep-the-axes-fixed-under-a-slider" class="slide level2" data-number="1">
 <h2><span class="header-section-number">1</span> Keep the axes fixed under a slider</h2>
@@ -380,6 +380,102 @@
 <p>Choose ranges that show the figure’s starting setting clearly, with room for the curve or surface to move. Ranges that cover every slider setting can flatten the starting view, when a few extreme settings reach far beyond it. Then let the plot cut off the extreme settings at the edge of the axes, and say so in a comment in the code.</p>
 <p>Fix every axis whose range the sliders can change, and fix the color scale of a surface colored by height, so that one color marks the same height at every setting. In plotly, set <code>range</code> and <code>autorange: false</code> on each axis, and <code>cmin</code> and <code>cmax</code> on the surface. In Observable Plot, set the <code>domain</code> of each scale.</p>
 <p>A figure can offer a control that rescales the axes, but the fixed ranges are the default.</p>
+</section>
+<section id="put-the-controls-between-the-rows" class="slide level2" data-number="3">
+<h2><span class="header-section-number">3</span> Put the controls between the rows</h2>
+</section>
+<section class="slide level2">
+
+<p>When the panels of an interactive figure fill more than one row, put its sliders and other controls between the rows, not above the first row or below the last. A figure with several rows can be taller than the reader’s screen. With the controls above the figure, a reader who has scrolled down to the last row must scroll back up for each change, and loses sight of the row they were watching. With the controls in the middle, the reader can reach them from either row and watch that row change. With three or more rows, put the controls between the two rows nearest the middle of the figure. A figure with one row keeps its controls above it.</p>
+<p>In Observable JavaScript, put the cell that makes the controls between the cells that draw the rows. Cells run in the order in which their values are needed, not in page order, so a row drawn above the controls can still read their values.</p>
+<div id="exm-controls-between-rows" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2 (A slider between a line and its error curve)</strong></span> The slider sets the slope <span class="math inline">\(m\)</span> of a line through the origin, which the reader fits by eye to three points. The top row draws the line and the points. The bottom row draws the sum of squared errors of the line against <span class="math inline">\(m\)</span>, with a dot at the slider’s slope. The slider sits between the two rows.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show JavaScript code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3" data-startfrom="124" data-source-offset="-65"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 123;"><span id="cb3-124"><a aria-label="124"></a>crPoints <span class="op">=</span> [{<span class="dt">x</span><span class="op">:</span> <span class="fl">0.2</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="fl">0.5</span>}<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="fl">0.5</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="fl">1.1</span>}<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="fl">0.9</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="fl">1.6</span>}]</span>
+<span id="cb3-125"><a aria-label="125"></a>crLine <span class="op">=</span> [{<span class="dt">x</span><span class="op">:</span> <span class="dv">0</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="dv">0</span>}<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> crSlope}]</span>
+<span id="cb3-126"><a aria-label="126"></a>Plot<span class="op">.</span><span class="fu">plot</span>({</span>
+<span id="cb3-127"><a aria-label="127"></a>  <span class="dt">width</span><span class="op">:</span> <span class="dv">400</span><span class="op">,</span> <span class="dt">height</span><span class="op">:</span> <span class="dv">220</span><span class="op">,</span> <span class="dt">grid</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span></span>
+<span id="cb3-128"><a aria-label="128"></a>  <span class="dt">x</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> [<span class="dv">0</span><span class="op">,</span> <span class="dv">1</span>]<span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"x"</span>}<span class="op">,</span> <span class="dt">y</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> [<span class="dv">0</span><span class="op">,</span> <span class="dv">3</span>]<span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"y"</span>}<span class="op">,</span></span>
+<span id="cb3-129"><a aria-label="129"></a>  <span class="dt">marks</span><span class="op">:</span> [</span>
+<span id="cb3-130"><a aria-label="130"></a>    Plot<span class="op">.</span><span class="fu">line</span>(crLine<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"x"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"y"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"#0072B2"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="dv">3</span>})<span class="op">,</span></span>
+<span id="cb3-131"><a aria-label="131"></a>    Plot<span class="op">.</span><span class="fu">dot</span>(crPoints<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"x"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"y"</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"#D55E00"</span><span class="op">,</span> <span class="dt">r</span><span class="op">:</span> <span class="dv">5</span>})</span>
+<span id="cb3-132"><a aria-label="132"></a>  ]</span>
+<span id="cb3-133"><a aria-label="133"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-3-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-3-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-3-3" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show JavaScript code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4" data-startfrom="138" data-source-offset="0"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 137;"><span id="cb4-138"><a aria-label="138"></a>viewof crSlope <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="dv">0</span><span class="op">,</span> <span class="dv">3</span>]<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="fl">0.05</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"slope m"</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-4" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show JavaScript code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5" data-startfrom="147" data-source-offset="-121"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 146;"><span id="cb5-147"><a aria-label="147"></a>crSse <span class="op">=</span> (m) <span class="kw">=&gt;</span> d3<span class="op">.</span><span class="fu">sum</span>(crPoints<span class="op">,</span> (p) <span class="kw">=&gt;</span> (p<span class="op">.</span><span class="at">y</span> <span class="op">-</span> m <span class="op">*</span> p<span class="op">.</span><span class="at">x</span>) <span class="op">**</span> <span class="dv">2</span>)</span>
+<span id="cb5-148"><a aria-label="148"></a>crCurve <span class="op">=</span> d3<span class="op">.</span><span class="fu">range</span>(<span class="dv">0</span><span class="op">,</span> <span class="fl">3.001</span><span class="op">,</span> <span class="fl">0.05</span>)<span class="op">.</span><span class="fu">map</span>((m) <span class="kw">=&gt;</span> ({m<span class="op">,</span> <span class="dt">sse</span><span class="op">:</span> <span class="fu">crSse</span>(m)}))</span>
+<span id="cb5-149"><a aria-label="149"></a>Plot<span class="op">.</span><span class="fu">plot</span>({</span>
+<span id="cb5-150"><a aria-label="150"></a>  <span class="dt">width</span><span class="op">:</span> <span class="dv">400</span><span class="op">,</span> <span class="dt">height</span><span class="op">:</span> <span class="dv">220</span><span class="op">,</span> <span class="dt">grid</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span></span>
+<span id="cb5-151"><a aria-label="151"></a>  <span class="dt">x</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> [<span class="dv">0</span><span class="op">,</span> <span class="dv">3</span>]<span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"slope m"</span>}<span class="op">,</span></span>
+<span id="cb5-152"><a aria-label="152"></a>  <span class="dt">y</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> [<span class="dv">0</span><span class="op">,</span> d3<span class="op">.</span><span class="fu">max</span>(crCurve<span class="op">,</span> (d) <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">sse</span>)]<span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"sum of squared errors"</span>}<span class="op">,</span></span>
+<span id="cb5-153"><a aria-label="153"></a>  <span class="dt">marks</span><span class="op">:</span> [</span>
+<span id="cb5-154"><a aria-label="154"></a>    Plot<span class="op">.</span><span class="fu">line</span>(crCurve<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"m"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"sse"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"#0072B2"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="dv">2</span>})<span class="op">,</span></span>
+<span id="cb5-155"><a aria-label="155"></a>    Plot<span class="op">.</span><span class="fu">dot</span>([{<span class="dt">m</span><span class="op">:</span> crSlope<span class="op">,</span> <span class="dt">sse</span><span class="op">:</span> <span class="fu">crSse</span>(crSlope)}]<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"m"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"sse"</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"#D55E00"</span><span class="op">,</span> <span class="dt">r</span><span class="op">:</span> <span class="dv">6</span>})</span>
+<span id="cb5-156"><a aria-label="156"></a>  ]</span>
+<span id="cb5-157"><a aria-label="157"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-5-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-5-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-5-3" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+<p>As the slope changes, the line turns in the top row and the dot slides along the error curve in the bottom row.</p>
+</div>
 
 
 <script>
@@ -789,7 +885,7 @@ window.addEventListener("load", alignEquationAnchorsWithDefault);
       });
     </script>
     <script type="ojs-module-contents">
-    eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InZpZXdvZiBmeFNsb3BlID0gSW5wdXRzLnJhbmdlKFstNSwgNV0sIHt2YWx1ZTogMSwgc3RlcDogMC4xLCBsYWJlbDogXCJzbG9wZSBtXCJ9KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0yIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiLy8gVHdvIHBvaW50cyBkcmF3IHRoZSBsaW5lIHkgPSBtIHggZnJvbSB4ID0gMCB0byB4ID0gMS5cbmZ4TGluZSA9IFt7eDogMCwgeTogMH0sIHt4OiAxLCB5OiBmeFNsb3BlfV1cbmZ4UGFuZWwgPSAodGl0bGUsIHkpID0+IGh0bWxgPGRpdj48Yj4ke3RpdGxlfTwvYj4ke1Bsb3QucGxvdCh7XG4gIHdpZHRoOiAzMDAsIGhlaWdodDogMjQwLCBncmlkOiB0cnVlLFxuICB4OiB7ZG9tYWluOiBbMCwgMV0sIGxhYmVsOiBcInhcIn0sIHk6IHsuLi55LCBsYWJlbDogXCJ5XCJ9LFxuICBtYXJrczogW1Bsb3QubGluZShmeExpbmUsIHt4OiBcInhcIiwgeTogXCJ5XCIsIHN0cm9rZTogXCIjMDA3MkIyXCIsIHN0cm9rZVdpZHRoOiAzfSldXG59KX08L2Rpdj5gXG5odG1sYDxkaXYgc3R5bGU9XCJkaXNwbGF5OmZsZXg7ZmxleC13cmFwOndyYXA7Z2FwOjJlbVwiPlxuICAke2Z4UGFuZWwoXCJGaXhlZCBheGVzXCIsIHtkb21haW46IFstNSwgNV19KX1cbiAgJHtmeFBhbmVsKFwiUmVzY2FsaW5nIGF4ZXNcIiwge30pfTwvZGl2PmBcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnZnhTbG9wZScpIn1dfQ==
+    eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InZpZXdvZiBmeFNsb3BlID0gSW5wdXRzLnJhbmdlKFstNSwgNV0sIHt2YWx1ZTogMSwgc3RlcDogMC4xLCBsYWJlbDogXCJzbG9wZSBtXCJ9KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0yIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiLy8gVHdvIHBvaW50cyBkcmF3IHRoZSBsaW5lIHkgPSBtIHggZnJvbSB4ID0gMCB0byB4ID0gMS5cbmZ4TGluZSA9IFt7eDogMCwgeTogMH0sIHt4OiAxLCB5OiBmeFNsb3BlfV1cbmZ4UGFuZWwgPSAodGl0bGUsIHkpID0+IGh0bWxgPGRpdj48Yj4ke3RpdGxlfTwvYj4ke1Bsb3QucGxvdCh7XG4gIHdpZHRoOiAzMDAsIGhlaWdodDogMjQwLCBncmlkOiB0cnVlLFxuICB4OiB7ZG9tYWluOiBbMCwgMV0sIGxhYmVsOiBcInhcIn0sIHk6IHsuLi55LCBsYWJlbDogXCJ5XCJ9LFxuICBtYXJrczogW1Bsb3QubGluZShmeExpbmUsIHt4OiBcInhcIiwgeTogXCJ5XCIsIHN0cm9rZTogXCIjMDA3MkIyXCIsIHN0cm9rZVdpZHRoOiAzfSldXG59KX08L2Rpdj5gXG5odG1sYDxkaXYgc3R5bGU9XCJkaXNwbGF5OmZsZXg7ZmxleC13cmFwOndyYXA7Z2FwOjJlbVwiPlxuICAke2Z4UGFuZWwoXCJGaXhlZCBheGVzXCIsIHtkb21haW46IFstNSwgNV19KX1cbiAgJHtmeFBhbmVsKFwiUmVzY2FsaW5nIGF4ZXNcIiwge30pfTwvZGl2PmBcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMyIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Ii8vIFRocmVlIHBvaW50cywgYW5kIHRoZSBsaW5lIHkgPSBtIHggZHJhd24gZnJvbSB4ID0gMCB0byB4ID0gMS5cbmNyUG9pbnRzID0gW3t4OiAwLjIsIHk6IDAuNX0sIHt4OiAwLjUsIHk6IDEuMX0sIHt4OiAwLjksIHk6IDEuNn1dXG5jckxpbmUgPSBbe3g6IDAsIHk6IDB9LCB7eDogMSwgeTogY3JTbG9wZX1dXG5QbG90LnBsb3Qoe1xuICB3aWR0aDogNDAwLCBoZWlnaHQ6IDIyMCwgZ3JpZDogdHJ1ZSxcbiAgeDoge2RvbWFpbjogWzAsIDFdLCBsYWJlbDogXCJ4XCJ9LCB5OiB7ZG9tYWluOiBbMCwgM10sIGxhYmVsOiBcInlcIn0sXG4gIG1hcmtzOiBbXG4gICAgUGxvdC5saW5lKGNyTGluZSwge3g6IFwieFwiLCB5OiBcInlcIiwgc3Ryb2tlOiBcIiMwMDcyQjJcIiwgc3Ryb2tlV2lkdGg6IDN9KSxcbiAgICBQbG90LmRvdChjclBvaW50cywge3g6IFwieFwiLCB5OiBcInlcIiwgZmlsbDogXCIjRDU1RTAwXCIsIHI6IDV9KVxuICBdXG59KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC00IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidmlld29mIGNyU2xvcGUgPSBJbnB1dHMucmFuZ2UoWzAsIDNdLCB7dmFsdWU6IDEsIHN0ZXA6IDAuMDUsIGxhYmVsOiBcInNsb3BlIG1cIn0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTUiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiIvLyBUaGUgc3VtIG9mIHNxdWFyZWQgZXJyb3JzIG9mIHkgPSBtIHggb3ZlciB0aGUgdGhyZWUgcG9pbnRzLFxuLy8gb24gYSBncmlkIG9mIHNsb3Blcywgd2l0aCBhIGRvdCBhdCB0aGUgc2xpZGVyJ3Mgc2xvcGUuXG5jclNzZSA9IChtKSA9PiBkMy5zdW0oY3JQb2ludHMsIChwKSA9PiAocC55IC0gbSAqIHAueCkgKiogMilcbmNyQ3VydmUgPSBkMy5yYW5nZSgwLCAzLjAwMSwgMC4wNSkubWFwKChtKSA9PiAoe20sIHNzZTogY3JTc2UobSl9KSlcblBsb3QucGxvdCh7XG4gIHdpZHRoOiA0MDAsIGhlaWdodDogMjIwLCBncmlkOiB0cnVlLFxuICB4OiB7ZG9tYWluOiBbMCwgM10sIGxhYmVsOiBcInNsb3BlIG1cIn0sXG4gIHk6IHtkb21haW46IFswLCBkMy5tYXgoY3JDdXJ2ZSwgKGQpID0+IGQuc3NlKV0sIGxhYmVsOiBcInN1bSBvZiBzcXVhcmVkIGVycm9yc1wifSxcbiAgbWFya3M6IFtcbiAgICBQbG90LmxpbmUoY3JDdXJ2ZSwge3g6IFwibVwiLCB5OiBcInNzZVwiLCBzdHJva2U6IFwiIzAwNzJCMlwiLCBzdHJva2VXaWR0aDogMn0pLFxuICAgIFBsb3QuZG90KFt7bTogY3JTbG9wZSwgc3NlOiBjclNzZShjclNsb3BlKX1dLCB7eDogXCJtXCIsIHk6IFwic3NlXCIsIGZpbGw6IFwiI0Q1NUUwMFwiLCByOiA2fSlcbiAgXVxufSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnZnhTbG9wZScpIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdjclNsb3BlJykifV19
     </script>
     <script type="module">
     if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }

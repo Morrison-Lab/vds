@@ -198,6 +198,13 @@
     "text": "2 Choose the fixed ranges"
   },
   {
+    "objectID": "chapters/interactive-figures-slides.html#put-the-controls-between-the-rows",
+    "href": "chapters/interactive-figures-slides.html#put-the-controls-between-the-rows",
+    "title": "Interactive Figures",
+    "section": "3 Put the controls between the rows",
+    "text": "3 Put the controls between the rows"
+  },
+  {
     "objectID": "chapters/interactive-figures.html",
     "href": "chapters/interactive-figures.html",
     "title": "Interactive Figures",
@@ -227,6 +234,18 @@
     "title": "Interactive Figures",
     "section": "2 Choose the fixed ranges",
     "text": "2 Choose the fixed ranges\nChoose ranges that show the figure’s starting setting clearly, with room for the curve or surface to move. Ranges that cover every slider setting can flatten the starting view, when a few extreme settings reach far beyond it. Then let the plot cut off the extreme settings at the edge of the axes, and say so in a comment in the code.\nFix every axis whose range the sliders can change, and fix the color scale of a surface colored by height, so that one color marks the same height at every setting. In plotly, set range and autorange: false on each axis, and cmin and cmax on the surface. In Observable Plot, set the domain of each scale.\nA figure can offer a control that rescales the axes, but the fixed ranges are the default.",
+    "crumbs": [
+      "Home",
+      "Chapters",
+      "Interactive Figures"
+    ]
+  },
+  {
+    "objectID": "chapters/interactive-figures.html#put-the-controls-between-the-rows",
+    "href": "chapters/interactive-figures.html#put-the-controls-between-the-rows",
+    "title": "Interactive Figures",
+    "section": "3 Put the controls between the rows",
+    "text": "3 Put the controls between the rows\nWhen the panels of an interactive figure fill more than one row, put its sliders and other controls between the rows, not above the first row or below the last. A figure with several rows can be taller than the reader’s screen. With the controls above the figure, a reader who has scrolled down to the last row must scroll back up for each change, and loses sight of the row they were watching. With the controls in the middle, the reader can reach them from either row and watch that row change. With three or more rows, put the controls between the two rows nearest the middle of the figure. A figure with one row keeps its controls above it.\nIn Observable JavaScript, put the cell that makes the controls between the cells that draw the rows. Cells run in the order in which their values are needed, not in page order, so a row drawn above the controls can still read their values.\n\n\n\n\n\n\n\nExample 2 (A slider between a line and its error curve) The slider sets the slope \\(m\\) of a line through the origin, which the reader fits by eye to three points. The top row draws the line and the points. The bottom row draws the sum of squared errors of the line against \\(m\\), with a dot at the slider’s slope. The slider sits between the two rows.\n\n\nShow JavaScript code\ncrPoints = [{x: 0.2, y: 0.5}, {x: 0.5, y: 1.1}, {x: 0.9, y: 1.6}]\ncrLine = [{x: 0, y: 0}, {x: 1, y: crSlope}]\nPlot.plot({\n  width: 400, height: 220, grid: true,\n  x: {domain: [0, 1], label: \"x\"}, y: {domain: [0, 3], label: \"y\"},\n  marks: [\n    Plot.line(crLine, {x: \"x\", y: \"y\", stroke: \"#0072B2\", strokeWidth: 3}),\n    Plot.dot(crPoints, {x: \"x\", y: \"y\", fill: \"#D55E00\", r: 5})\n  ]\n})\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nShow JavaScript code\nviewof crSlope = Inputs.range([0, 3], {value: 1, step: 0.05, label: \"slope m\"})\n\n\n\n\n\n\n\n\n\nShow JavaScript code\ncrSse = (m) =&gt; d3.sum(crPoints, (p) =&gt; (p.y - m * p.x) ** 2)\ncrCurve = d3.range(0, 3.001, 0.05).map((m) =&gt; ({m, sse: crSse(m)}))\nPlot.plot({\n  width: 400, height: 220, grid: true,\n  x: {domain: [0, 3], label: \"slope m\"},\n  y: {domain: [0, d3.max(crCurve, (d) =&gt; d.sse)], label: \"sum of squared errors\"},\n  marks: [\n    Plot.line(crCurve, {x: \"m\", y: \"sse\", stroke: \"#0072B2\", strokeWidth: 2}),\n    Plot.dot([{m: crSlope, sse: crSse(crSlope)}], {x: \"m\", y: \"sse\", fill: \"#D55E00\", r: 6})\n  ]\n})\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nAs the slope changes, the line turns in the top row and the dot slides along the error curve in the bottom row.",
     "crumbs": [
       "Home",
       "Chapters",
