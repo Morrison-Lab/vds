@@ -313,7 +313,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-04 00:24:01 (PST)</p>
+  <p class="date">Last modified: 2026-12-04 00:32:23 (PST)</p>
 </section>
 <section id="keep-the-axes-fixed-under-a-slider" class="slide level2" data-number="1">
 <h2><span class="header-section-number">1</span> Keep the axes fixed under a slider</h2>
@@ -475,6 +475,105 @@
 </div>
 </div>
 <p>As the slope changes, the line turns in the top row and the dot slides along the error curve in the bottom row.</p>
+</div>
+</section>
+<section id="let-the-reader-hide-layers-and-groups" class="slide level2" data-number="4">
+<h2><span class="header-section-number">4</span> Let the reader hide layers and groups</h2>
+</section>
+<section class="slide level2">
+
+<p>Where a library allows it, give the reader a control that shows or hides each layer of an interactive figure, such as the data points or a fitted curve or surface, and each group, such as one class or one dataset. A layer that covers another can hide what the reader wants to see: a dense cloud of points can hide a fitted surface, and a surface can hide the points behind it. Hiding a group lets the reader compare the remaining groups without clutter. Show every layer and group by default.</p>
+<p>In plotly, give each trace a <code>name</code> and set <code>showlegend: true</code> in the layout: clicking a legend entry hides or shows its trace, and double-clicking one shows that trace alone. Give the traces of one group the same <code>legendgroup</code>, so that one click hides the whole group. In Observable Plot, which draws a static image, add an <code>Inputs.checkbox</code> for the layers and another for the groups, and draw only the checked ones.</p>
+<div id="exm-toggle-layers" class="theorem example">
+<p><span class="theorem-title"><strong>Example 3 (Checkboxes for the points, the lines, and the groups)</strong></span> The figure draws two groups of points, each with its least-squares line. The first checkbox shows or hides the points and the lines, and the second shows or hides each group.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show JavaScript code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6" data-startfrom="205" data-source-offset="0"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 204;"><span id="cb6-205"><a aria-label="205"></a>viewof tgLayers <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">checkbox</span>([<span class="st">"points"</span><span class="op">,</span> <span class="st">"fitted lines"</span>]<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> [<span class="st">"points"</span><span class="op">,</span> <span class="st">"fitted lines"</span>]<span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"layers"</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-6" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show JavaScript code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7" data-startfrom="211" data-source-offset="0"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 210;"><span id="cb7-211"><a aria-label="211"></a>viewof tgGroups <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">checkbox</span>([<span class="st">"A"</span><span class="op">,</span> <span class="st">"B"</span>]<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> [<span class="st">"A"</span><span class="op">,</span> <span class="st">"B"</span>]<span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"groups"</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-7" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show JavaScript code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8" data-startfrom="219" data-source-offset="-35"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 218;"><span id="cb8-219"><a aria-label="219"></a>tgPoints <span class="op">=</span> [</span>
+<span id="cb8-220"><a aria-label="220"></a>  {<span class="dt">g</span><span class="op">:</span> <span class="st">"A"</span><span class="op">,</span> <span class="dt">x</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="fl">1.2</span>}<span class="op">,</span> {<span class="dt">g</span><span class="op">:</span> <span class="st">"A"</span><span class="op">,</span> <span class="dt">x</span><span class="op">:</span> <span class="dv">2</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="fl">1.9</span>}<span class="op">,</span> {<span class="dt">g</span><span class="op">:</span> <span class="st">"A"</span><span class="op">,</span> <span class="dt">x</span><span class="op">:</span> <span class="dv">3</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="fl">3.2</span>}<span class="op">,</span></span>
+<span id="cb8-221"><a aria-label="221"></a>  {<span class="dt">g</span><span class="op">:</span> <span class="st">"A"</span><span class="op">,</span> <span class="dt">x</span><span class="op">:</span> <span class="dv">4</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="fl">3.8</span>}<span class="op">,</span> {<span class="dt">g</span><span class="op">:</span> <span class="st">"A"</span><span class="op">,</span> <span class="dt">x</span><span class="op">:</span> <span class="dv">5</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="fl">5.1</span>}<span class="op">,</span></span>
+<span id="cb8-222"><a aria-label="222"></a>  {<span class="dt">g</span><span class="op">:</span> <span class="st">"B"</span><span class="op">,</span> <span class="dt">x</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="fl">3.1</span>}<span class="op">,</span> {<span class="dt">g</span><span class="op">:</span> <span class="st">"B"</span><span class="op">,</span> <span class="dt">x</span><span class="op">:</span> <span class="dv">2</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="fl">3.0</span>}<span class="op">,</span> {<span class="dt">g</span><span class="op">:</span> <span class="st">"B"</span><span class="op">,</span> <span class="dt">x</span><span class="op">:</span> <span class="dv">3</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="fl">3.6</span>}<span class="op">,</span></span>
+<span id="cb8-223"><a aria-label="223"></a>  {<span class="dt">g</span><span class="op">:</span> <span class="st">"B"</span><span class="op">,</span> <span class="dt">x</span><span class="op">:</span> <span class="dv">4</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="fl">3.5</span>}<span class="op">,</span> {<span class="dt">g</span><span class="op">:</span> <span class="st">"B"</span><span class="op">,</span> <span class="dt">x</span><span class="op">:</span> <span class="dv">5</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="fl">4.2</span>}</span>
+<span id="cb8-224"><a aria-label="224"></a>]</span>
+<span id="cb8-225"><a aria-label="225"></a><span class="co">// The least-squares line of one group, drawn from x = 0.5 to x = 5.5.</span></span>
+<span id="cb8-226"><a aria-label="226"></a>tgLine <span class="op">=</span> (g) <span class="kw">=&gt;</span> {</span>
+<span id="cb8-227"><a aria-label="227"></a>  <span class="kw">const</span> pts <span class="op">=</span> tgPoints<span class="op">.</span><span class="fu">filter</span>((p) <span class="kw">=&gt;</span> p<span class="op">.</span><span class="at">g</span> <span class="op">===</span> g)<span class="op">;</span></span>
+<span id="cb8-228"><a aria-label="228"></a>  <span class="kw">const</span> mx <span class="op">=</span> d3<span class="op">.</span><span class="fu">mean</span>(pts<span class="op">,</span> (p) <span class="kw">=&gt;</span> p<span class="op">.</span><span class="at">x</span>)<span class="op">;</span></span>
+<span id="cb8-229"><a aria-label="229"></a>  <span class="kw">const</span> my <span class="op">=</span> d3<span class="op">.</span><span class="fu">mean</span>(pts<span class="op">,</span> (p) <span class="kw">=&gt;</span> p<span class="op">.</span><span class="at">y</span>)<span class="op">;</span></span>
+<span id="cb8-230"><a aria-label="230"></a>  <span class="kw">const</span> slope <span class="op">=</span> d3<span class="op">.</span><span class="fu">sum</span>(pts<span class="op">,</span> (p) <span class="kw">=&gt;</span> (p<span class="op">.</span><span class="at">x</span> <span class="op">-</span> mx) <span class="op">*</span> (p<span class="op">.</span><span class="at">y</span> <span class="op">-</span> my)) <span class="op">/</span> d3<span class="op">.</span><span class="fu">sum</span>(pts<span class="op">,</span> (p) <span class="kw">=&gt;</span> (p<span class="op">.</span><span class="at">x</span> <span class="op">-</span> mx) <span class="op">**</span> <span class="dv">2</span>)<span class="op">;</span></span>
+<span id="cb8-231"><a aria-label="231"></a>  <span class="cf">return</span> [<span class="fl">0.5</span><span class="op">,</span> <span class="fl">5.5</span>]<span class="op">.</span><span class="fu">map</span>((x) <span class="kw">=&gt;</span> ({g<span class="op">,</span> x<span class="op">,</span> <span class="dt">y</span><span class="op">:</span> my <span class="op">+</span> slope <span class="op">*</span> (x <span class="op">-</span> mx)}))<span class="op">;</span></span>
+<span id="cb8-232"><a aria-label="232"></a>}</span>
+<span id="cb8-233"><a aria-label="233"></a>tgShown <span class="op">=</span> tgPoints<span class="op">.</span><span class="fu">filter</span>((p) <span class="kw">=&gt;</span> tgGroups<span class="op">.</span><span class="fu">includes</span>(p<span class="op">.</span><span class="at">g</span>))</span>
+<span id="cb8-234"><a aria-label="234"></a>tgLines <span class="op">=</span> tgGroups<span class="op">.</span><span class="fu">flatMap</span>(tgLine)</span>
+<span id="cb8-235"><a aria-label="235"></a>Plot<span class="op">.</span><span class="fu">plot</span>({</span>
+<span id="cb8-236"><a aria-label="236"></a>  <span class="dt">width</span><span class="op">:</span> <span class="dv">400</span><span class="op">,</span> <span class="dt">height</span><span class="op">:</span> <span class="dv">260</span><span class="op">,</span> <span class="dt">grid</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span></span>
+<span id="cb8-237"><a aria-label="237"></a>  <span class="dt">x</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> [<span class="dv">0</span><span class="op">,</span> <span class="dv">6</span>]<span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"x"</span>}<span class="op">,</span> <span class="dt">y</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> [<span class="dv">0</span><span class="op">,</span> <span class="dv">6</span>]<span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"y"</span>}<span class="op">,</span></span>
+<span id="cb8-238"><a aria-label="238"></a>  <span class="dt">color</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> [<span class="st">"A"</span><span class="op">,</span> <span class="st">"B"</span>]<span class="op">,</span> <span class="dt">range</span><span class="op">:</span> [<span class="st">"#0072B2"</span><span class="op">,</span> <span class="st">"#D55E00"</span>]<span class="op">,</span> <span class="dt">legend</span><span class="op">:</span> <span class="kw">true</span>}<span class="op">,</span></span>
+<span id="cb8-239"><a aria-label="239"></a>  <span class="dt">marks</span><span class="op">:</span> [</span>
+<span id="cb8-240"><a aria-label="240"></a>    tgLayers<span class="op">.</span><span class="fu">includes</span>(<span class="st">"points"</span>) <span class="op">?</span> Plot<span class="op">.</span><span class="fu">dot</span>(tgShown<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"x"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"y"</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"g"</span><span class="op">,</span> <span class="dt">r</span><span class="op">:</span> <span class="dv">5</span>}) <span class="op">:</span> <span class="kw">null</span><span class="op">,</span></span>
+<span id="cb8-241"><a aria-label="241"></a>    tgLayers<span class="op">.</span><span class="fu">includes</span>(<span class="st">"fitted lines"</span>) <span class="op">?</span> Plot<span class="op">.</span><span class="fu">line</span>(tgLines<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"x"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"y"</span><span class="op">,</span> <span class="dt">z</span><span class="op">:</span> <span class="st">"g"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"g"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="dv">2</span>}) <span class="op">:</span> <span class="kw">null</span></span>
+<span id="cb8-242"><a aria-label="242"></a>  ]</span>
+<span id="cb8-243"><a aria-label="243"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-8-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-8-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-8-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-8-4" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-8-5" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+<p>With both groups shown, the steeper line of group A crosses the line of group B. Hiding the points leaves the two lines, and hiding group B leaves group A alone on the same axes.</p>
 </div>
 
 
@@ -885,7 +984,7 @@ window.addEventListener("load", alignEquationAnchorsWithDefault);
       });
     </script>
     <script type="ojs-module-contents">
-    eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InZpZXdvZiBmeFNsb3BlID0gSW5wdXRzLnJhbmdlKFstNSwgNV0sIHt2YWx1ZTogMSwgc3RlcDogMC4xLCBsYWJlbDogXCJzbG9wZSBtXCJ9KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0yIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiLy8gVHdvIHBvaW50cyBkcmF3IHRoZSBsaW5lIHkgPSBtIHggZnJvbSB4ID0gMCB0byB4ID0gMS5cbmZ4TGluZSA9IFt7eDogMCwgeTogMH0sIHt4OiAxLCB5OiBmeFNsb3BlfV1cbmZ4UGFuZWwgPSAodGl0bGUsIHkpID0+IGh0bWxgPGRpdj48Yj4ke3RpdGxlfTwvYj4ke1Bsb3QucGxvdCh7XG4gIHdpZHRoOiAzMDAsIGhlaWdodDogMjQwLCBncmlkOiB0cnVlLFxuICB4OiB7ZG9tYWluOiBbMCwgMV0sIGxhYmVsOiBcInhcIn0sIHk6IHsuLi55LCBsYWJlbDogXCJ5XCJ9LFxuICBtYXJrczogW1Bsb3QubGluZShmeExpbmUsIHt4OiBcInhcIiwgeTogXCJ5XCIsIHN0cm9rZTogXCIjMDA3MkIyXCIsIHN0cm9rZVdpZHRoOiAzfSldXG59KX08L2Rpdj5gXG5odG1sYDxkaXYgc3R5bGU9XCJkaXNwbGF5OmZsZXg7ZmxleC13cmFwOndyYXA7Z2FwOjJlbVwiPlxuICAke2Z4UGFuZWwoXCJGaXhlZCBheGVzXCIsIHtkb21haW46IFstNSwgNV19KX1cbiAgJHtmeFBhbmVsKFwiUmVzY2FsaW5nIGF4ZXNcIiwge30pfTwvZGl2PmBcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMyIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Ii8vIFRocmVlIHBvaW50cywgYW5kIHRoZSBsaW5lIHkgPSBtIHggZHJhd24gZnJvbSB4ID0gMCB0byB4ID0gMS5cbmNyUG9pbnRzID0gW3t4OiAwLjIsIHk6IDAuNX0sIHt4OiAwLjUsIHk6IDEuMX0sIHt4OiAwLjksIHk6IDEuNn1dXG5jckxpbmUgPSBbe3g6IDAsIHk6IDB9LCB7eDogMSwgeTogY3JTbG9wZX1dXG5QbG90LnBsb3Qoe1xuICB3aWR0aDogNDAwLCBoZWlnaHQ6IDIyMCwgZ3JpZDogdHJ1ZSxcbiAgeDoge2RvbWFpbjogWzAsIDFdLCBsYWJlbDogXCJ4XCJ9LCB5OiB7ZG9tYWluOiBbMCwgM10sIGxhYmVsOiBcInlcIn0sXG4gIG1hcmtzOiBbXG4gICAgUGxvdC5saW5lKGNyTGluZSwge3g6IFwieFwiLCB5OiBcInlcIiwgc3Ryb2tlOiBcIiMwMDcyQjJcIiwgc3Ryb2tlV2lkdGg6IDN9KSxcbiAgICBQbG90LmRvdChjclBvaW50cywge3g6IFwieFwiLCB5OiBcInlcIiwgZmlsbDogXCIjRDU1RTAwXCIsIHI6IDV9KVxuICBdXG59KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC00IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidmlld29mIGNyU2xvcGUgPSBJbnB1dHMucmFuZ2UoWzAsIDNdLCB7dmFsdWU6IDEsIHN0ZXA6IDAuMDUsIGxhYmVsOiBcInNsb3BlIG1cIn0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTUiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiIvLyBUaGUgc3VtIG9mIHNxdWFyZWQgZXJyb3JzIG9mIHkgPSBtIHggb3ZlciB0aGUgdGhyZWUgcG9pbnRzLFxuLy8gb24gYSBncmlkIG9mIHNsb3Blcywgd2l0aCBhIGRvdCBhdCB0aGUgc2xpZGVyJ3Mgc2xvcGUuXG5jclNzZSA9IChtKSA9PiBkMy5zdW0oY3JQb2ludHMsIChwKSA9PiAocC55IC0gbSAqIHAueCkgKiogMilcbmNyQ3VydmUgPSBkMy5yYW5nZSgwLCAzLjAwMSwgMC4wNSkubWFwKChtKSA9PiAoe20sIHNzZTogY3JTc2UobSl9KSlcblBsb3QucGxvdCh7XG4gIHdpZHRoOiA0MDAsIGhlaWdodDogMjIwLCBncmlkOiB0cnVlLFxuICB4OiB7ZG9tYWluOiBbMCwgM10sIGxhYmVsOiBcInNsb3BlIG1cIn0sXG4gIHk6IHtkb21haW46IFswLCBkMy5tYXgoY3JDdXJ2ZSwgKGQpID0+IGQuc3NlKV0sIGxhYmVsOiBcInN1bSBvZiBzcXVhcmVkIGVycm9yc1wifSxcbiAgbWFya3M6IFtcbiAgICBQbG90LmxpbmUoY3JDdXJ2ZSwge3g6IFwibVwiLCB5OiBcInNzZVwiLCBzdHJva2U6IFwiIzAwNzJCMlwiLCBzdHJva2VXaWR0aDogMn0pLFxuICAgIFBsb3QuZG90KFt7bTogY3JTbG9wZSwgc3NlOiBjclNzZShjclNsb3BlKX1dLCB7eDogXCJtXCIsIHk6IFwic3NlXCIsIGZpbGw6IFwiI0Q1NUUwMFwiLCByOiA2fSlcbiAgXVxufSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnZnhTbG9wZScpIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdjclNsb3BlJykifV19
+    eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InZpZXdvZiBmeFNsb3BlID0gSW5wdXRzLnJhbmdlKFstNSwgNV0sIHt2YWx1ZTogMSwgc3RlcDogMC4xLCBsYWJlbDogXCJzbG9wZSBtXCJ9KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0yIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiLy8gVHdvIHBvaW50cyBkcmF3IHRoZSBsaW5lIHkgPSBtIHggZnJvbSB4ID0gMCB0byB4ID0gMS5cbmZ4TGluZSA9IFt7eDogMCwgeTogMH0sIHt4OiAxLCB5OiBmeFNsb3BlfV1cbmZ4UGFuZWwgPSAodGl0bGUsIHkpID0+IGh0bWxgPGRpdj48Yj4ke3RpdGxlfTwvYj4ke1Bsb3QucGxvdCh7XG4gIHdpZHRoOiAzMDAsIGhlaWdodDogMjQwLCBncmlkOiB0cnVlLFxuICB4OiB7ZG9tYWluOiBbMCwgMV0sIGxhYmVsOiBcInhcIn0sIHk6IHsuLi55LCBsYWJlbDogXCJ5XCJ9LFxuICBtYXJrczogW1Bsb3QubGluZShmeExpbmUsIHt4OiBcInhcIiwgeTogXCJ5XCIsIHN0cm9rZTogXCIjMDA3MkIyXCIsIHN0cm9rZVdpZHRoOiAzfSldXG59KX08L2Rpdj5gXG5odG1sYDxkaXYgc3R5bGU9XCJkaXNwbGF5OmZsZXg7ZmxleC13cmFwOndyYXA7Z2FwOjJlbVwiPlxuICAke2Z4UGFuZWwoXCJGaXhlZCBheGVzXCIsIHtkb21haW46IFstNSwgNV19KX1cbiAgJHtmeFBhbmVsKFwiUmVzY2FsaW5nIGF4ZXNcIiwge30pfTwvZGl2PmBcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMyIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Ii8vIFRocmVlIHBvaW50cywgYW5kIHRoZSBsaW5lIHkgPSBtIHggZHJhd24gZnJvbSB4ID0gMCB0byB4ID0gMS5cbmNyUG9pbnRzID0gW3t4OiAwLjIsIHk6IDAuNX0sIHt4OiAwLjUsIHk6IDEuMX0sIHt4OiAwLjksIHk6IDEuNn1dXG5jckxpbmUgPSBbe3g6IDAsIHk6IDB9LCB7eDogMSwgeTogY3JTbG9wZX1dXG5QbG90LnBsb3Qoe1xuICB3aWR0aDogNDAwLCBoZWlnaHQ6IDIyMCwgZ3JpZDogdHJ1ZSxcbiAgeDoge2RvbWFpbjogWzAsIDFdLCBsYWJlbDogXCJ4XCJ9LCB5OiB7ZG9tYWluOiBbMCwgM10sIGxhYmVsOiBcInlcIn0sXG4gIG1hcmtzOiBbXG4gICAgUGxvdC5saW5lKGNyTGluZSwge3g6IFwieFwiLCB5OiBcInlcIiwgc3Ryb2tlOiBcIiMwMDcyQjJcIiwgc3Ryb2tlV2lkdGg6IDN9KSxcbiAgICBQbG90LmRvdChjclBvaW50cywge3g6IFwieFwiLCB5OiBcInlcIiwgZmlsbDogXCIjRDU1RTAwXCIsIHI6IDV9KVxuICBdXG59KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC00IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidmlld29mIGNyU2xvcGUgPSBJbnB1dHMucmFuZ2UoWzAsIDNdLCB7dmFsdWU6IDEsIHN0ZXA6IDAuMDUsIGxhYmVsOiBcInNsb3BlIG1cIn0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTUiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiIvLyBUaGUgc3VtIG9mIHNxdWFyZWQgZXJyb3JzIG9mIHkgPSBtIHggb3ZlciB0aGUgdGhyZWUgcG9pbnRzLFxuLy8gb24gYSBncmlkIG9mIHNsb3Blcywgd2l0aCBhIGRvdCBhdCB0aGUgc2xpZGVyJ3Mgc2xvcGUuXG5jclNzZSA9IChtKSA9PiBkMy5zdW0oY3JQb2ludHMsIChwKSA9PiAocC55IC0gbSAqIHAueCkgKiogMilcbmNyQ3VydmUgPSBkMy5yYW5nZSgwLCAzLjAwMSwgMC4wNSkubWFwKChtKSA9PiAoe20sIHNzZTogY3JTc2UobSl9KSlcblBsb3QucGxvdCh7XG4gIHdpZHRoOiA0MDAsIGhlaWdodDogMjIwLCBncmlkOiB0cnVlLFxuICB4OiB7ZG9tYWluOiBbMCwgM10sIGxhYmVsOiBcInNsb3BlIG1cIn0sXG4gIHk6IHtkb21haW46IFswLCBkMy5tYXgoY3JDdXJ2ZSwgKGQpID0+IGQuc3NlKV0sIGxhYmVsOiBcInN1bSBvZiBzcXVhcmVkIGVycm9yc1wifSxcbiAgbWFya3M6IFtcbiAgICBQbG90LmxpbmUoY3JDdXJ2ZSwge3g6IFwibVwiLCB5OiBcInNzZVwiLCBzdHJva2U6IFwiIzAwNzJCMlwiLCBzdHJva2VXaWR0aDogMn0pLFxuICAgIFBsb3QuZG90KFt7bTogY3JTbG9wZSwgc3NlOiBjclNzZShjclNsb3BlKX1dLCB7eDogXCJtXCIsIHk6IFwic3NlXCIsIGZpbGw6IFwiI0Q1NUUwMFwiLCByOiA2fSlcbiAgXVxufSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InZpZXdvZiB0Z0xheWVycyA9IElucHV0cy5jaGVja2JveChbXCJwb2ludHNcIiwgXCJmaXR0ZWQgbGluZXNcIl0sIHt2YWx1ZTogW1wicG9pbnRzXCIsIFwiZml0dGVkIGxpbmVzXCJdLCBsYWJlbDogXCJsYXllcnNcIn0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTciLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ2aWV3b2YgdGdHcm91cHMgPSBJbnB1dHMuY2hlY2tib3goW1wiQVwiLCBcIkJcIl0sIHt2YWx1ZTogW1wiQVwiLCBcIkJcIl0sIGxhYmVsOiBcImdyb3Vwc1wifSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtOCIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Ii8vIFR3byBncm91cHMgb2YgZml2ZSBwb2ludHMgZWFjaC5cbnRnUG9pbnRzID0gW1xuICB7ZzogXCJBXCIsIHg6IDEsIHk6IDEuMn0sIHtnOiBcIkFcIiwgeDogMiwgeTogMS45fSwge2c6IFwiQVwiLCB4OiAzLCB5OiAzLjJ9LFxuICB7ZzogXCJBXCIsIHg6IDQsIHk6IDMuOH0sIHtnOiBcIkFcIiwgeDogNSwgeTogNS4xfSxcbiAge2c6IFwiQlwiLCB4OiAxLCB5OiAzLjF9LCB7ZzogXCJCXCIsIHg6IDIsIHk6IDMuMH0sIHtnOiBcIkJcIiwgeDogMywgeTogMy42fSxcbiAge2c6IFwiQlwiLCB4OiA0LCB5OiAzLjV9LCB7ZzogXCJCXCIsIHg6IDUsIHk6IDQuMn1cbl1cbi8vIFRoZSBsZWFzdC1zcXVhcmVzIGxpbmUgb2Ygb25lIGdyb3VwLCBkcmF3biBmcm9tIHggPSAwLjUgdG8geCA9IDUuNS5cbnRnTGluZSA9IChnKSA9PiB7XG4gIGNvbnN0IHB0cyA9IHRnUG9pbnRzLmZpbHRlcigocCkgPT4gcC5nID09PSBnKTtcbiAgY29uc3QgbXggPSBkMy5tZWFuKHB0cywgKHApID0+IHAueCk7XG4gIGNvbnN0IG15ID0gZDMubWVhbihwdHMsIChwKSA9PiBwLnkpO1xuICBjb25zdCBzbG9wZSA9IGQzLnN1bShwdHMsIChwKSA9PiAocC54IC0gbXgpICogKHAueSAtIG15KSkgLyBkMy5zdW0ocHRzLCAocCkgPT4gKHAueCAtIG14KSAqKiAyKTtcbiAgcmV0dXJuIFswLjUsIDUuNV0ubWFwKCh4KSA9PiAoe2csIHgsIHk6IG15ICsgc2xvcGUgKiAoeCAtIG14KX0pKTtcbn1cbnRnU2hvd24gPSB0Z1BvaW50cy5maWx0ZXIoKHApID0+IHRnR3JvdXBzLmluY2x1ZGVzKHAuZykpXG50Z0xpbmVzID0gdGdHcm91cHMuZmxhdE1hcCh0Z0xpbmUpXG5QbG90LnBsb3Qoe1xuICB3aWR0aDogNDAwLCBoZWlnaHQ6IDI2MCwgZ3JpZDogdHJ1ZSxcbiAgeDoge2RvbWFpbjogWzAsIDZdLCBsYWJlbDogXCJ4XCJ9LCB5OiB7ZG9tYWluOiBbMCwgNl0sIGxhYmVsOiBcInlcIn0sXG4gIGNvbG9yOiB7ZG9tYWluOiBbXCJBXCIsIFwiQlwiXSwgcmFuZ2U6IFtcIiMwMDcyQjJcIiwgXCIjRDU1RTAwXCJdLCBsZWdlbmQ6IHRydWV9LFxuICBtYXJrczogW1xuICAgIHRnTGF5ZXJzLmluY2x1ZGVzKFwicG9pbnRzXCIpID8gUGxvdC5kb3QodGdTaG93biwge3g6IFwieFwiLCB5OiBcInlcIiwgZmlsbDogXCJnXCIsIHI6IDV9KSA6IG51bGwsXG4gICAgdGdMYXllcnMuaW5jbHVkZXMoXCJmaXR0ZWQgbGluZXNcIikgPyBQbG90LmxpbmUodGdMaW5lcywge3g6IFwieFwiLCB5OiBcInlcIiwgejogXCJnXCIsIHN0cm9rZTogXCJnXCIsIHN0cm9rZVdpZHRoOiAyfSkgOiBudWxsXG4gIF1cbn0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ2Z4U2xvcGUnKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnY3JTbG9wZScpIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCd0Z0xheWVycycpIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCd0Z0dyb3VwcycpIn1dfQ==
     </script>
     <script type="module">
     if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
