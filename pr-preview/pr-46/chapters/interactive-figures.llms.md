@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-01 15:01:20 (PST)
+Last modified: 2026-12-04 00:26:59 (PST)
 
 ## 1 Keep the axes fixed under a slider
 
@@ -54,7 +54,56 @@ Fix every axis whose range the sliders can change, and fix the color scale of a 
 
 A figure can offer a control that rescales the axes, but the fixed ranges are the default.
 
-## 3 Let the reader hide layers and groups
+## 3 Put the controls between the rows
+
+When the panels of an interactive figure fill more than one row, put its sliders and other controls between the rows, not above the first row or below the last. A figure with several rows can be taller than the reader’s screen. With the controls above the figure, a reader who has scrolled down to the last row must scroll back up for each change, and loses sight of the row they were watching. With the controls in the middle, the reader can reach them from either row and watch that row change. With three or more rows, put the controls between the two rows nearest the middle of the figure. A figure with one row keeps its controls above it.
+
+In Observable JavaScript, put the cell that makes the controls between the cells that draw the rows. Cells run in the order in which their values are needed, not in page order, so a row drawn above the controls can still read their values.
+
+> **NOTE:**
+>
+> **Example 2 (A slider between a line and its error curve)** The slider sets the slope $m$ of a line through the origin, which the reader fits by eye to three points. The top row draws the line and the points. The bottom row draws the sum of squared errors of the line against $m$, with a dot at the slider’s slope. The slider sits between the two rows.
+>
+> Show JavaScript code
+>
+> ``` js
+> crPoints = [{x: 0.2, y: 0.5}, {x: 0.5, y: 1.1}, {x: 0.9, y: 1.6}]
+> crLine = [{x: 0, y: 0}, {x: 1, y: crSlope}]
+> Plot.plot({
+>   width: 400, height: 220, grid: true,
+>   x: {domain: [0, 1], label: "x"}, y: {domain: [0, 3], label: "y"},
+>   marks: [
+>     Plot.line(crLine, {x: "x", y: "y", stroke: "#0072B2", strokeWidth: 3}),
+>     Plot.dot(crPoints, {x: "x", y: "y", fill: "#D55E00", r: 5})
+>   ]
+> })
+> ```
+>
+> Show JavaScript code
+>
+> ``` js
+> viewof crSlope = Inputs.range([0, 3], {value: 1, step: 0.05, label: "slope m"})
+> ```
+>
+> Show JavaScript code
+>
+> ``` js
+> crSse = (m) => d3.sum(crPoints, (p) => (p.y - m * p.x) ** 2)
+> crCurve = d3.range(0, 3.001, 0.05).map((m) => ({m, sse: crSse(m)}))
+> Plot.plot({
+>   width: 400, height: 220, grid: true,
+>   x: {domain: [0, 3], label: "slope m"},
+>   y: {domain: [0, d3.max(crCurve, (d) => d.sse)], label: "sum of squared errors"},
+>   marks: [
+>     Plot.line(crCurve, {x: "m", y: "sse", stroke: "#0072B2", strokeWidth: 2}),
+>     Plot.dot([{m: crSlope, sse: crSse(crSlope)}], {x: "m", y: "sse", fill: "#D55E00", r: 6})
+>   ]
+> })
+> ```
+>
+> As the slope changes, the line turns in the top row and the dot slides along the error curve in the bottom row.
+
+## 4 Let the reader hide layers and groups
 
 Where a library allows it, give the reader a control that shows or hides each layer of an interactive figure, such as the data points or a fitted curve or surface, and each group, such as one class or one dataset. A layer that covers another can hide what the reader wants to see: a dense cloud of points can hide a fitted surface, and a surface can hide the points behind it. Hiding a group lets the reader compare the remaining groups without clutter. Show every layer and group by default.
 
@@ -62,7 +111,7 @@ In plotly, give each trace a `name` and set `showlegend: true` in the layout: cl
 
 > **NOTE:**
 >
-> **Example 2 (Checkboxes for the points, the lines, and the groups)** The figure draws two groups of points, each with its least-squares line. The first checkbox shows or hides the points and the lines, and the second shows or hides each group.
+> **Example 3 (Checkboxes for the points, the lines, and the groups)** The figure draws two groups of points, each with its least-squares line. The first checkbox shows or hides the points and the lines, and the second shows or hides each group.
 >
 > Show JavaScript code
 >
